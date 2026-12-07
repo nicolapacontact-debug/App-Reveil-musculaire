@@ -48,6 +48,13 @@ img{max-width:100%}
   --f-display:'Unbounded','Arial Black',system-ui,sans-serif;
   --f-body:'Outfit',system-ui,-apple-system,'Segoe UI',sans-serif;
 }
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#141A12; --card:#1D251A; --ink:#EEF1E6; --ink-2:#A9B5A0; --line:#33402E;
+  --sage:#6E9A55; --sage-soft:#26331F; --cta:#8FC46F; --on-cta:#10190C; --link:#A9D68A;
+  --shadow:0 10px 26px -14px rgba(0,0,0,.6);
+  --scrim:rgba(0,0,0,.65);
+}
 @media (orientation:landscape) and (max-height:560px){
   body{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
   .wrap{max-width:720px}
@@ -380,7 +387,9 @@ var DAYS = ["Lun","Mar","Mer","Jeu","Ven","Sam","Dim"];
 var FULL = ["lundi","mardi","mercredi","jeudi","vendredi","samedi","dimanche"];
 var KEY = "reveil-musculaire-v1";
 var GLOGO="data:image/png;base64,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";
-function avisBtn(cls){ return '<a class="btn '+cls+'" target="_blank" rel="noopener" href="'+LINKS.avis+'" style="display:flex;align-items:center;justify-content:center;gap:10px"><img src="'+GLOGO+'" alt="" width="26" height="26" style="display:block;background:#fff;border-radius:50%;padding:3px"><span>Laisser un avis Google</span></a>'; }
+function reviewDue(){ return !S.reviewClicked && S.reviewCount<2 && !ui.reviewSession; }
+function showReview(){ S.reviewCount++; S.reviewSeen=true; ui.reviewSession=true; save(); reviewSheet(); }
+function avisBtn(cls){ return '<a data-act="avis-click" class="btn '+cls+'" target="_blank" rel="noopener" href="'+LINKS.avis+'" style="display:flex;align-items:center;justify-content:center;gap:10px"><img src="'+GLOGO+'" alt="" width="26" height="26" style="display:block;background:#fff;border-radius:50%;padding:3px"><span>Laisser un avis Google</span></a>'; }
 var LINKS = {
   renfo:"https://payhip.com/NicolAPA/collection/renfo",
   cardio:"https://payhip.com/NicolAPA/collection/cardio",
@@ -394,10 +403,10 @@ var LINKS = {
 };
 
 /* ---------- État ---------- */
-var S = {sound:true, webSkip:false, phone:null, slotTimes:{}, agendaDone:false, safetySeen:false, tipsRead:{}, midTipShown:false, plan:null, logs:{}, why:["","","","",""], archive:[], onboarded:false, seenIntensity:false, startDate:null, started:false, carnetTipSeen:false, missedShown:[], tipIdx:0, tipClickedOn:null, midSeen:false, endSeen:false, round:1, theme:"auto", name:"", icsTime:"18:00", installDismissed:false};
+var S = {reviewSeen:false, reviewCount:0, reviewClicked:false, sound:true, webSkip:false, phone:null, slotTimes:{}, agendaDone:false, safetySeen:false, tipsRead:{}, midTipShown:false, plan:null, logs:{}, why:["","","","",""], archive:[], onboarded:false, seenIntensity:false, startDate:null, started:false, carnetTipSeen:false, missedShown:[], tipIdx:0, tipClickedOn:null, midSeen:false, endSeen:false, round:1, theme:"auto", name:"", icsTime:"18:00", installDismissed:false};
 try{
   var raw = localStorage.getItem(KEY);
-  if(raw){ var p = JSON.parse(raw); if(p && typeof p==="object"){ S.plan=p.plan||null; S.logs=p.logs||{}; S.why=(p.why&&p.why.length===5)?p.why:S.why; S.archive=p.archive||[]; S.onboarded=p.onboarded===true; S.seenIntensity=p.seenIntensity===true; S.startDate=p.startDate||null; S.started=p.started===true; S.carnetTipSeen=p.carnetTipSeen===true; S.midSeen=p.midSeen===true; S.round=Math.max(1,parseInt(p.round,10)||1); S.endSeen=p.endSeen===true; S.theme=(p.theme==="light"||p.theme==="dark")?p.theme:"auto"; S.installDismissed=p.installDismissed===true; S.name=(typeof p.name==="string")?p.name.slice(0,30):""; S.icsTime=/^\d{2}:\d{2}$/.test(p.icsTime||"")?p.icsTime:"18:00"; S.missedShown=Array.isArray(p.missedShown)?p.missedShown:(p.missedShown?[p.missedShown]:[]); S.webSkip=p.webSkip===true; S.sound=p.sound!==false; S.phone=(p.phone==='ios'||p.phone==='android')?p.phone:null; S.slotTimes=(p.slotTimes&&typeof p.slotTimes==='object'&&!Array.isArray(p.slotTimes))?p.slotTimes:{}; S.agendaDone=p.agendaDone===true; S.safetySeen=p.safetySeen===true; S.midTipShown=p.midTipShown===true; S.tipsRead=(p.tipsRead&&typeof p.tipsRead==='object'&&!Array.isArray(p.tipsRead))?p.tipsRead:{}; S.tipIdx=p.tipIdx||0; S.tipClickedOn=p.tipClickedOn||null; } }
+  if(raw){ var p = JSON.parse(raw); if(p && typeof p==="object"){ S.plan=p.plan||null; S.logs=p.logs||{}; S.why=(p.why&&p.why.length===5)?p.why:S.why; S.archive=p.archive||[]; S.onboarded=p.onboarded===true; S.seenIntensity=p.seenIntensity===true; S.startDate=p.startDate||null; S.started=p.started===true; S.carnetTipSeen=p.carnetTipSeen===true; S.midSeen=p.midSeen===true; S.round=Math.max(1,parseInt(p.round,10)||1); S.endSeen=p.endSeen===true; S.theme=(p.theme==="light"||p.theme==="dark")?p.theme:"auto"; S.installDismissed=p.installDismissed===true; S.name=(typeof p.name==="string")?p.name.slice(0,30):""; S.icsTime=/^\d{2}:\d{2}$/.test(p.icsTime||"")?p.icsTime:"18:00"; S.missedShown=Array.isArray(p.missedShown)?p.missedShown:(p.missedShown?[p.missedShown]:[]); S.webSkip=p.webSkip===true; S.reviewSeen=p.reviewSeen===true; S.reviewCount=(typeof p.reviewCount==="number")?p.reviewCount:(p.reviewSeen===true?1:0); S.reviewClicked=p.reviewClicked===true; S.sound=true; S.phone=(p.phone==='ios'||p.phone==='android')?p.phone:null; S.slotTimes=(p.slotTimes&&typeof p.slotTimes==='object'&&!Array.isArray(p.slotTimes))?p.slotTimes:{}; S.agendaDone=p.agendaDone===true; S.safetySeen=p.safetySeen===true; S.midTipShown=p.midTipShown===true; S.tipsRead=(p.tipsRead&&typeof p.tipsRead==='object'&&!Array.isArray(p.tipsRead))?p.tipsRead:{}; S.tipIdx=p.tipIdx||0; S.tipClickedOn=p.tipClickedOn||null; } }
 }catch(e){}
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
 
@@ -501,6 +510,7 @@ function tipSheet(){
 function chainNext(){
   var c=ui.chain||[], n=c.shift(); ui.chain=c; ui.qNext=false;
   if(n==="q") questionSheet();
+  else if(n==="review"){ if(reviewDue()){ showReview(); } }
   else if(n==="tip"){ var o=tipInfo(); if(!o.read) tipSheet(); }
 }
 function tipCard(){
@@ -795,6 +805,7 @@ function slotEvents(){
   var dys=[ui.slots[0].d,ui.slots[1].d], tm={}; tm[dys[0]]=ui.slots[0].t; tm[dys[1]]=ui.slots[1].t;
   var sp=S.plan; S.plan=dys.slice(); var ev=icsSessions(tm); S.plan=sp; return ev;
 }
+function appUrl(){ try{ return /^https?:/.test(location.protocol)?(location.origin+location.pathname.replace(/index\.html$/,"")):""; }catch(e){ return ""; } }
 function gcalUrl(k){
   slotInit(); if(!slotsValid()) return "";
   var d=ui.slots[k].d, ev=slotEvents().filter(function(e){ return dow(e.dt)===d; });
@@ -802,7 +813,7 @@ function gcalUrl(k){
   var st=ev[0].dt, en=new Date(st.getTime()+30*60000);
   return "https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent("Séance Réveil musculaire")+
     "&dates="+icsStamp(st)+"/"+icsStamp(en)+
-    "&details="+encodeURIComponent("30 min, renfo et cardio, intensité modérée. Ouvre l'application pour lancer la vidéo.")+
+    "&details="+encodeURIComponent("30 min, renfo et cardio, intensité modérée. Ouvre l'application pour lancer la vidéo."+(appUrl()?"\n\n▶ Ouvrir l'application : "+appUrl():""))+
     "&recur="+encodeURIComponent("RRULE:FREQ=WEEKLY;COUNT="+ev.length);
 }
 function agendaBox(){
@@ -982,13 +993,13 @@ function icsSessions(tm){
 }
 function buildICS(tm){
   var ev=icsSessions(tm), now=new Date(), utc=now.getUTCFullYear()+pad(now.getUTCMonth()+1)+pad(now.getUTCDate())+"T"+pad(now.getUTCHours())+pad(now.getUTCMinutes())+pad(now.getUTCSeconds())+"Z";
-  var url=(EMBED&&/^https?:/.test(location.protocol))?location.origin+location.pathname:"";
+  var url=appUrl();
   var L=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Nico l'APA//Reveil musculaire//FR","CALSCALE:GREGORIAN","METHOD:PUBLISH"];
   ev.forEach(function(e){
     var end=new Date(e.dt.getTime()+30*60000), nd=NEEDS[e.n]?(" À prévoir : "+NEEDS[e.n].join(" et ")+"."):"";
     L.push("BEGIN:VEVENT","UID:reveil-musculaire-s"+e.n+"-"+icsStamp(e.dt)+"@nico-l-apa","DTSTAMP:"+utc,"DTSTART:"+icsStamp(e.dt),"DTEND:"+icsStamp(end),
       "SUMMARY:"+icsEsc("Séance "+e.n+" · Réveil musculaire"),
-      "DESCRIPTION:"+icsEsc("30 min, renfo et cardio, intensité modérée."+nd+" Ouvre l'application pour lancer la vidéo.")+(url?"":""));
+      "DESCRIPTION:"+icsEsc("30 min, renfo et cardio, intensité modérée."+nd+" Ouvre l'application pour lancer la vidéo."+(url?"\n\n▶ Ouvrir l'application : "+url:"")));
     if(url) L.push("URL:"+url);
     L.push("BEGIN:VALARM","ACTION:DISPLAY","TRIGGER:-P1D","DESCRIPTION:"+icsEsc("Demain : séance "+e.n+". Prépare tes affaires."),"END:VALARM",
       "BEGIN:VALARM","ACTION:DISPLAY","TRIGGER:-PT10M","DESCRIPTION:"+icsEsc("C'est l'heure de ta séance "+e.n),"END:VALARM","END:VEVENT");
@@ -1084,6 +1095,31 @@ function installSteps(){
   if(phone()==='ios') return '<ol class="small" style="margin:0;padding-left:20px;display:grid;gap:6px"><li>Ouvre cette page dans <b>Safari</b>.</li><li>Touche le bouton <b>Partager</b> (le carré avec une flèche vers le haut).</li><li>Choisis <b>« Sur l’écran d’accueil »</b>, puis <b>Ajouter</b>.</li></ol>';
   return '<ol class="small" style="margin:0;padding-left:20px;display:grid;gap:6px"><li>Ouvre le menu de ton navigateur (les trois points <b>⋮</b>).</li><li>Touche <b>« Installer l’application »</b> ou <b>« Ajouter à l’écran d’accueil »</b>.</li><li>Confirme.</li></ol>';
 }
+
+ui.remT="18:00"; ui.remDone=false;
+function remStart(){ var t=/^\d{2}:\d{2}$/.test(ui.remT||"")?ui.remT:"18:00", hm=t.split(":"), n=new Date(); return new Date(n.getFullYear(),n.getMonth(),n.getDate()+7,parseInt(hm[0],10),parseInt(hm[1],10)); }
+var REM_TXT="Lance l’application et commence ton programme Réveil musculaire : ta première séance de 30 minutes t’attend. Un premier pas suffit pour créer l’habitude.";
+function remGcal(){
+  var st=remStart(), en=new Date(st.getTime()+30*60000);
+  return "https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent("Lancer mon programme Réveil musculaire")+"&dates="+icsStamp(st)+"/"+icsStamp(en)+
+    "&details="+encodeURIComponent(REM_TXT+(appUrl()?"\n\n▶ Ouvrir l'application : "+appUrl():""));
+}
+function remIcs(){
+  var st=remStart(), en=new Date(st.getTime()+30*60000), n=new Date(), url=appUrl(), utc=n.getUTCFullYear()+pad(n.getUTCMonth()+1)+pad(n.getUTCDate())+"T"+pad(n.getUTCHours())+pad(n.getUTCMinutes())+pad(n.getUTCSeconds())+"Z";
+  var L=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Nico l'APA//Reveil musculaire//FR","CALSCALE:GREGORIAN","METHOD:PUBLISH","BEGIN:VEVENT","UID:reveil-rappel-demarrage-"+icsStamp(st)+"@nico-l-apa","DTSTAMP:"+utc,"DTSTART:"+icsStamp(st),"DTEND:"+icsStamp(en),
+    "SUMMARY:"+icsEsc("Lancer mon programme Réveil musculaire"),"DESCRIPTION:"+icsEsc(REM_TXT+(url?"\n\n▶ Ouvrir l'application : "+url:""))];
+  if(url) L.push("URL:"+url);
+  L.push("BEGIN:VALARM","ACTION:DISPLAY","TRIGGER:PT0M","DESCRIPTION:"+icsEsc("Lance l’application et commence ton programme"),"END:VALARM","END:VEVENT","END:VCALENDAR");
+  return L.map(icsFold).join("\r\n")+"\r\n";
+}
+function remCard(){
+  var ios=(phone()==='ios'), st=remStart();
+  return '<section class="card"><h2>Un rappel pour ne pas oublier</h2><p class="small">Ajoute à ton agenda un rappel dans une semaine ('+FULL[dow(st)]+' '+st.getDate()+'/'+pad(st.getMonth()+1)+'). Il t’invitera à lancer l’application et à commencer ton programme, avec un lien pour l’ouvrir directement.</p>'+
+    '<div class="stack"><label class="lbl" for="remT">Heure du rappel</label><input class="fld" id="remT" type="time" data-rem="t" value="'+esc(ui.remT)+'"></div>'+
+    '<button class="btn block'+(ui.remDone?' ghost':'')+'" type="button" data-act="rem-cal">'+(ui.remDone?'✓ Rappel envoyé vers l’agenda, recommencer':(ios?'Ajouter le rappel à l’Agenda de l’iPhone':'Ajouter le rappel à Google Agenda'))+'</button>'+
+    (ios?'<p class="small muted">Un fichier se télécharge : ouvre-le, puis touche « Ajouter ».</p>':'<p class="small muted">Ton agenda s’ouvre avec le rappel déjà rempli : il te reste à appuyer sur « Enregistrer ».</p>')+'</section>';
+}
+document.addEventListener("change",function(e){ var el=e.target; if(el&&el.getAttribute&&el.getAttribute("data-rem")==="t"&&/^\d{2}:\d{2}$/.test(el.value||"")){ ui.remT=el.value; ui.remDone=false; if(document.getElementById("instpage")) render(); } });
 function viewInstall(){
   var ios=(phone()==='ios');
   var bl=['Elle s’ouvre en plein écran, d’un geste, depuis ton écran d’accueil.','16 séances guidées en vidéo, avec échauffement et conseils.','Ta progression reste avec toi, sur ton téléphone.','Un rappel dans ton agenda pour ne jamais rater une séance.'];
@@ -1094,7 +1130,7 @@ function viewInstall(){
     '<h1 class="ihero">Installe l’app Réveil musculaire</h1>'+
     '<p class="ilead">Le programme s’utilise comme une vraie application, installée sur ton téléphone. Ça prend 30 secondes, sans passer par l’App Store.</p>'+
     '<ul class="ibul">'+lis+'</ul>'+
-    '<section class="card"><h2>Installer sur mon téléphone</h2><div class="seg seg2" style="margin-top:4px"><button type="button" data-act="phone-pick" data-v="ios" aria-pressed="'+ios+'">iPhone</button><button type="button" data-act="phone-pick" data-v="android" aria-pressed="'+(!ios)+'">Android</button></div>'+installSteps()+'</section>'+
+    '<section class="card"><h2>Installer sur mon téléphone</h2><div class="seg seg2" style="margin-top:4px"><button type="button" data-act="phone-pick" data-v="ios" aria-pressed="'+ios+'">iPhone</button><button type="button" data-act="phone-pick" data-v="android" aria-pressed="'+(!ios)+'">Android</button></div>'+installSteps()+'</section>'+remCard()+
     (ui.instDone?'<div class="idone"><b>C’est installé !</b> Ouvre <b>Réveil musculaire</b> <img alt="" src="'+LOGO+'"> depuis ton écran d’accueil pour commencer.</div>':'<button class="btn ghost block" type="button" data-act="inst-done">J’ai installé l’application</button>')+
     '<button class="link-btn" type="button" data-act="web-skip">Continuer dans le navigateur</button>'+
   '</div>';
@@ -1107,20 +1143,25 @@ function installCard(){
   if(!canShowInstall()||S.installDismissed) return "";
   return '<section class="card"><h2>Ouvre l’application en plein écran</h2><p class="muted">Installe-la sur ton écran d’accueil : une icône, pas de barre d’adresse, et elle reste accessible sans connexion (hors vidéos).</p><div class="nav2"><button class="btn soft" data-act="install-help">Comment faire</button><button class="btn ghost" data-act="install-dismiss">Plus tard</button></div></section>';
 }
-function applyTheme(){ document.documentElement.setAttribute("data-theme","light"); }
+function effTheme(){ if(S.theme==="dark"||S.theme==="light") return S.theme; try{ return (window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light"; }catch(e){ return "light"; } }
+try{ var mqT=window.matchMedia("(prefers-color-scheme: dark)"), onT=function(){ if(S.theme!=="dark"&&S.theme!=="light") applyTheme(); }; if(mqT.addEventListener) mqT.addEventListener("change",onT); else if(mqT.addListener) mqT.addListener(onT); }catch(e){}
+function applyTheme(){
+  var d=(effTheme()==="dark"); document.documentElement.setAttribute("data-theme",d?"dark":"light");
+  try{ var m=document.querySelector('meta[name="theme-color"]'); if(m) m.setAttribute("content",d?"#141A12":"#F5F4EC"); var c=document.querySelector('meta[name="color-scheme"]'); if(c) c.setAttribute("content",d?"dark":"light"); }catch(e){}
+}
 function settingsSheet(){
   var danger = ui.wipeConfirm
     ? '<p class="small"><b>Tout effacer ?</b> Ta progression, ton pourquoi et tes créneaux seront supprimés de cet appareil. Cette action est définitive.</p><div class="nav2"><button class="btn" data-act="wipe-yes">Tout effacer</button><button class="btn ghost" data-act="wipe-no">Annuler</button></div>'
     : '<button class="btn ghost danger" data-act="wipe">Effacer mes données</button>';
   openLayer('<h2>Paramètres</h2>'+
     '<div class="stack"><label class="lbl" for="setName">Mon prénom</label><input class="fld" id="setName" type="text" maxlength="30" autocomplete="given-name" placeholder="Facultatif" value="'+esc(S.name)+'"></div>'+
-    '<div class="stack"><h3>Sons</h3><div class="seg seg2"><button type="button" data-act="sound-set" data-v="1" aria-pressed="'+(!!S.sound)+'">Activés</button><button type="button" data-act="sound-set" data-v="0" aria-pressed="'+(!S.sound)+'">Coupés</button></div><p class="small muted">Un petit son de félicitations à la fin d’une séance. Sur iPhone, il se coupe aussi avec le bouton silence.</p></div>'+
-    '<div class="stack"><h3>Mon programme</h3><div class="nav2"><button class="btn soft" data-act="plan">Mes créneaux et agenda</button><a class="btn soft" data-act="close" href="#pourquoi">Mon pourquoi</a></div>'+'</div>'+
+    '<div class="stack"><h3>Apparence</h3><div class="seg seg2"><button type="button" data-act="theme-set" data-v="light" aria-pressed="'+(effTheme()!=="dark")+'">Mode clair</button><button type="button" data-act="theme-set" data-v="dark" aria-pressed="'+(effTheme()==="dark")+'">Mode sombre</button></div><p class="small muted">Par défaut, l’application suit le mode de ton téléphone. Ton choix ici est ensuite conservé.</p></div>'+
+    '<div class="stack"><h3>Mon programme</h3><button class="btn soft block" data-act="plan">Mes créneaux et agenda</button></div>'+
     '<div class="stack"><h3>Une question ?</h3><p class="small">Écris à Nico :<br><b style="word-break:break-all">'+LINKS.mail+'</b></p><a class="btn block" href="'+LINKS.mailto+'">Écrire à Nico</a><button class="link-btn" data-act="copy" data-v="'+LINKS.mail+'">Ou copier l’adresse</button></div>'+
     installBlock()+
     '<div class="stack"><h3>Santé et sécurité</h3>'+safetyHtml()+'</div>'+
     '<div class="stack"><h3>Mes données</h3><p class="small muted">Tout est enregistré sur cet appareil, dans ce navigateur.</p>'+danger+'</div>'+
-    '<p class="small muted" style="text-align:center">Version : '+"22/11 15h13"+'</p>'+
+    '<p class="small muted" style="text-align:center">Version : '+"06/12 16h25"+'</p>'+
     '<button class="btn block" data-act="close">Fermer</button>');
 }
 function nextRdv(){
@@ -1172,10 +1213,63 @@ function confettiHtml(cnt){ cnt=cnt||30;
   }
   return h+'</div>';
 }
+
+ui.share=null;
+function drawShare(cv,n,last,img){
+  var W=1080,H=1350,x=cv.getContext("2d"); cv.width=W; cv.height=H;
+  var fd="'Unbounded','Arial Black',system-ui,sans-serif", fb="'Outfit',system-ui,sans-serif";
+  if(img&&img.width){
+    var r=Math.max(W/img.width,H/img.height), w=img.width*r, h=img.height*r; x.drawImage(img,(W-w)/2,(H-h)/2,w,h);
+    var g=x.createLinearGradient(0,H*0.45,0,H); g.addColorStop(0,"rgba(15,26,11,0)"); g.addColorStop(1,"rgba(15,26,11,.88)"); x.fillStyle=g; x.fillRect(0,0,W,H);
+    var g2=x.createLinearGradient(0,0,0,260); g2.addColorStop(0,"rgba(15,26,11,.55)"); g2.addColorStop(1,"rgba(15,26,11,0)"); x.fillStyle=g2; x.fillRect(0,0,W,260);
+  } else {
+    var g3=x.createLinearGradient(0,0,W,H); g3.addColorStop(0,"#35591D"); g3.addColorStop(1,"#6E9A55"); x.fillStyle=g3; x.fillRect(0,0,W,H);
+    x.fillStyle="rgba(255,255,255,.07)"; x.beginPath(); x.arc(W*0.85,H*0.2,330,0,7); x.fill(); x.beginPath(); x.arc(W*0.1,H*0.75,260,0,7); x.fill();
+  }
+  x.textBaseline="alphabetic"; x.fillStyle="#fff";
+  var lg=new Image(); 
+  function txt(){
+    x.textAlign="left";
+    x.font="600 38px "+fb; x.fillStyle="rgba(255,255,255,.9)"; x.fillText(last?"PROGRAMME TERMINÉ":"SÉANCE TERMINÉE",70,H-330);
+    x.fillStyle="#fff"; x.font="800 "+(last?150:190)+"px "+fd; x.fillText(last?"16 / 16":n+" / 16",70,H-170);
+    x.font="500 40px "+fb; x.fillStyle="rgba(255,255,255,.92)"; x.fillText("Réveil musculaire à la maison",70,H-100);
+    x.font="500 32px "+fb; x.fillStyle="rgba(255,255,255,.75)"; x.fillText("Par Nico l’APA",70,H-52);
+  }
+  function logo(im){ if(im){ x.save(); x.beginPath(); x.arc(150,150,80,0,7); x.closePath(); x.clip(); x.drawImage(im,70,70,160,160); x.restore(); x.lineWidth=6; x.strokeStyle="#fff"; x.beginPath(); x.arc(150,150,80,0,7); x.stroke(); } }
+  var fin=function(im){ logo(im); txt(); };
+  lg.onload=function(){ fin(lg); }; lg.onerror=function(){ fin(null); }; lg.src=LOGO;
+  txt();
+}
+function shareSheet(n,last){
+  ui.share={n:n,last:last,img:null};
+  openLayer('<p class="eyebrow">Partager</p><h2>'+(last?'Mon programme terminé':'Ma séance '+n+' terminée')+'</h2><p class="small muted">Ajoute une photo de toi si tu veux : elle apparaîtra derrière le numéro de ta séance.</p>'+
+    '<canvas id="shcv" style="width:100%;height:auto;aspect-ratio:4/5;border-radius:14px;box-shadow:var(--shadow);background:#35591D" aria-label="Aperçu de l’image à partager"></canvas>'+
+    '<label class="btn soft block" style="cursor:pointer;margin-top:12px">Ajouter une photo<input type="file" accept="image/*" data-sharefile="1" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none"></label>'+
+    '<button class="btn block" type="button" data-act="share-go" style="margin-top:10px">Partager l’image</button>'+
+    '<p class="msg" id="shmsg" aria-live="polite"></p>'+
+    '<button class="btn ghost block" type="button" data-act="close">Fermer</button>');
+  var cv=document.getElementById("shcv"); if(cv) drawShare(cv,n,last,null);
+}
+function shareFile(cb){
+  var cv=document.getElementById("shcv"); if(!cv||!ui.share) return;
+  setTimeout(function(){ cv.toBlob(function(bl){ cb(bl); },"image/jpeg",0.92); },150);
+}
+document.addEventListener("change",function(e){
+  var fe=e.target; if(fe&&fe.getAttribute&&fe.getAttribute("data-sharefile")&&fe.files&&fe.files[0]&&ui.share){
+    var u=URL.createObjectURL(fe.files[0]), im=new Image();
+    im.onload=function(){ var cv=document.getElementById("shcv"); if(cv&&ui.share) drawShare(cv,ui.share.n,ui.share.last,im); setTimeout(function(){ URL.revokeObjectURL(u); },4000); };
+    im.src=u;
+  }
+});
+function shareText(n,last){
+  return last?"J’ai terminé le programme Réveil musculaire à la maison avec Nico l’APA : 16 séances faites ! 💪"
+    :"Séance "+n+" sur 16 faite : mon programme Réveil musculaire à la maison avance avec Nico l’APA ! 💪";
+}
+function shareBtn(n,last){ return '<button class="btn ghost block" type="button" data-act="share-seance" data-v="'+(last?'last':n)+'" style="margin-top:10px">Partager</button>'; }
 function celebrate(c){
   var done=doneCount(), last=nextN()===null;
   playBravo(last?'end':'');
-  openLayer(confettiHtml(last?90:30)+(last?'<div class="medal" aria-hidden="true">'+icon("check",44)+'</div>':'')+'<p class="eyebrow">'+(last?'Programme terminé':'Séance '+c.n+' terminée')+'</p><h2 class="pop" style="font:700 '+(last?'28':'24')+'px/1.2 var(--f-display)">'+(last?'Bravo'+(nm()?' '+esc(nm()):'')+', tu as terminé le programme':'Bien joué'+(nm()?' '+esc(nm()):'')+', tu as réussi ta séance')+'</h2><p>'+(last?'C’était la dernière : tu as terminé le programme. Ton bilan t’attend sur l’accueil.':'Ça fait '+done+' séance'+(done>1?'s':'')+' sur 16. C’est la régularité qui crée l’habitude.')+'</p>'+'<p><b>Ton ressenti :</b> '+feedback(c.rpe)+'</p>'+compareMsg(c.n,c.rpe)+(last||!nextRdv()?'':'<p style="background:var(--sage-soft);border-radius:12px;padding:12px 14px"><b>Rendez-vous '+nextRdv()+'</b> pour la séance '+nextN()+'.</p>')+(last&&!S.endSeen?'<div class="nav2"><button class="btn" data-act="end-open">Ma vidéo de fin</button><button class="btn ghost" data-act="close">Plus tard</button></div>':!last&&doneCount()>=8&&!S.midSeen?'<div class="nav2"><button class="btn" data-act="mid-open">Mon bilan à mi-parcours</button><button class="btn ghost" data-act="close">Plus tard</button></div>':'<button class="btn block" data-act="close">Continuer</button>'));
+  openLayer(confettiHtml(last?90:30)+(last?'<div class="medal" aria-hidden="true">'+icon("check",44)+'</div>':'')+'<p class="eyebrow">'+(last?'Programme terminé':'Séance '+c.n+' terminée')+'</p><h2 class="pop" style="font:700 '+(last?'28':'24')+'px/1.2 var(--f-display)">'+(last?'Bravo'+(nm()?' '+esc(nm()):'')+', tu as terminé le programme':'Bien joué'+(nm()?' '+esc(nm()):'')+', tu as réussi ta séance')+'</h2><p>'+(last?'C’était la dernière : tu as terminé le programme. Ton bilan t’attend sur l’accueil.':'Ça fait '+done+' séance'+(done>1?'s':'')+' sur 16. C’est la régularité qui crée l’habitude.')+'</p>'+'<p><b>Ton ressenti :</b> '+feedback(c.rpe)+'</p>'+compareMsg(c.n,c.rpe)+(last||!nextRdv()?'':'<p style="background:var(--sage-soft);border-radius:12px;padding:12px 14px"><b>Rendez-vous '+nextRdv()+'</b> pour la séance '+nextN()+'.</p>')+(last&&!S.endSeen?'<div class="nav2"><button class="btn" data-act="end-open">Ma vidéo de fin</button><button class="btn ghost" data-act="close">Plus tard</button></div>':!last&&doneCount()>=8&&!S.midSeen?'<div class="nav2"><button class="btn" data-act="mid-open">Mon bilan à mi-parcours</button><button class="btn ghost" data-act="close">Plus tard</button></div>':'<button class="btn block" data-act="close">Continuer</button>')+shareBtn(c.n,last));
   ui.chain=[]; if(!last && (c.n===2||c.n===6||c.n===12)) ui.chain.push('q'); if(!last) ui.chain.push('tip');
 }
 function carnetSheet(){
@@ -1196,10 +1290,14 @@ function missedCheck(){
 function missedSheet(){
   openLayer('<p class="eyebrow">Séance manquée</p><h2>Ça arrive'+(nm()?', '+esc(nm()):'')+'. Le plus important : ne pas en manquer deux d’affilée.</h2><p>Ne confonds pas un imprévu réel avec la flemme. Si c’est un imprévu, on déplace. Si c’est la flemme, on applique la règle des 5 minutes.</p><div class="excuse"><b>« Je suis trop fatigué »</b><span>Le sport redonne de l’énergie, il n’en consomme pas seulement.</span></div><div class="excuse"><b>« Je n’ai pas le temps »</b><span>Tu as 5 minutes ? Alors tu as le temps.</span></div><div class="excuse"><b>« Je le ferai demain »</b><span>Demain est le pays des gens qui n’agissent jamais.</span></div><a class="btn block" data-act="close" href="#seance-'+nextN()+'">Reprendre avec la séance '+nextN()+'</a><div class="nav2"><button class="btn soft" data-act="timer">5 minutes</button><button class="btn ghost" data-act="plan">Changer mes créneaux</button></div>');
 }
+function reviewSheet(){
+  openLayer('<button class="xbtn" data-act="close" aria-label="Fermer">×</button><p class="eyebrow">Un petit mot ?</p><h2>Tu as apprécié les séances faites ensemble ?</h2><p>N’hésite pas à me le faire savoir en laissant un avis.</p>'+avisBtn('')+'<button class="btn ghost block" data-act="close">Plus tard</button>');
+}
 function popups(allowCarnet){
   if(!S.onboarded || document.getElementById("layer").innerHTML!=="") return;
   if(allowCarnet && S.started && !S.logs[1] && !S.carnetTipSeen){ S.carnetTipSeen=true; save(); carnetSheet(); return; }
-  if(!S.safetySeen){ S.safetySeen=true; save(); safetySheet(); return; }
+  if(!S.safetySeen){ S.safetySeen=true; save(); ui.chain=(reviewDue()?['review']:[]); safetySheet(); return; }
+  if(reviewDue()){ showReview(); return; }
   if(doneCount()>=16 && !S.endSeen){ endSheet(); return; }
   if(doneCount()>=8 && doneCount()<16 && !S.midSeen){ midSheet(); return; }
   var k=missedCheck(); if(k){ S.missedShown=S.missedShown.concat(k).slice(-8); save(); missedSheet(); }
@@ -1314,6 +1412,7 @@ document.addEventListener("click",function(e){
   var b=e.target.closest("[data-act]"); if(!b) return;
   var a=b.getAttribute("data-act"), v=b.getAttribute("data-v");
   if(a==="close-bg"){ if(e.target===b){ closeLayer(); chainNext(); } return; }
+  if(a==="avis-click"){ S.reviewClicked=true; save(); return; }
   if(a==="close"){ closeLayer(); chainNext(); return; }
   if(a==="tip-read"){ if(S.tipClickedOn!==iso(new Date())){ S.tipClickedOn=iso(new Date()); save(); } if(b.closest(".sheet")){ var th=b.getAttribute("href"); if(location.hash===th) closeLayer(); } return; }
   if(a==="go-carnet"){
@@ -1323,11 +1422,16 @@ document.addEventListener("click",function(e){
   if(a==="intensity-ok"){ S.seenIntensity=true; save(); var yid=b.getAttribute("data-yt"), ys=parseInt(b.getAttribute("data-start")||"0",10)||0; setTimeout(closeLayer,0); if(yid) playVideo(yid,ys); return; }
   if(a==="install"){ if(deferredInstall){ var dp=deferredInstall; deferredInstall=null; try{ dp.prompt(); dp.userChoice.then(function(){ render(); closeLayer(); }); }catch(e){} } return; }
   if(a==="install-help"){ openLayer('<h2>Installer l’application</h2><p class="muted">Elle s’ouvre alors en plein écran, sans barre d’adresse, avec sa propre icône.</p>'+installSteps()+'<button class="btn block" data-act="close">Fermer</button>'); return; }
-  if(a==="sound-set"){ S.sound=(v==="1"); save(); if(S.sound){ var sv=S.sound; playBravo(); } settingsSheet(); return; }
+  if(a==="theme-set"){ S.theme=(v==="dark")?"dark":"light"; save(); applyTheme(); settingsSheet(); return; }
   if(a==="phone-pick"){ S.phone=(v==="ios")?"ios":"android"; save(); render(); return; }
   if(a==="inst-done"){ ui.instDone=true; render(); window.scrollTo(0,document.body.scrollHeight); return; }
   if(a==="web-skip"){ S.webSkip=true; save(); render(); window.scrollTo(0,0); return; }
   if(a==="install-dismiss"){ S.installDismissed=true; save(); render(); return; }
+  if(a==="rem-cal"){
+    if(phone()==='ios'){ try{ saveBlob(new Blob([remIcs()],{type:"text/calendar;charset=utf-8"}),"rappel-reveil-musculaire.ics"); }catch(e){} }
+    else { try{ window.open(remGcal(),"_blank","noopener"); }catch(e){} }
+    ui.remDone=true; if(document.getElementById("instpage")) render(); return;
+  }
   if(a==="gcal"){
     var k=parseInt(v,10), im2=document.getElementById("icsmsg");
     if(!slotsValid()){ var sm0=document.getElementById("slotmsg"); if(sm0){ sm0.className="msg err"; sm0.textContent=slotsMsg()||"Vérifie les jours et les heures."; } return; }
@@ -1369,7 +1473,7 @@ document.addEventListener("click",function(e){
   if(a==="wipe"){ ui.wipeConfirm=true; settingsSheet(); return; }
   if(a==="wipe-no"){ ui.wipeConfirm=false; settingsSheet(); return; }
   if(a==="wipe-yes"){
-    S.slotTimes={}; ui.slots=null; ui.gcal={}; S.agendaDone=false; S.safetySeen=false; S.tipsRead={}; S.plan=null; S.logs={}; S.why=["","","","",""]; S.archive=[]; S.onboarded=false; S.seenIntensity=false; S.startDate=null; S.started=false; S.carnetTipSeen=false; S.missedShown=[]; S.tipIdx=0; S.tipClickedOn=null; S.midSeen=false; S.midTipShown=false; S.endSeen=false; S.name=""; S.round=1;
+    S.slotTimes={}; ui.slots=null; ui.gcal={}; S.agendaDone=false; S.safetySeen=false; S.reviewSeen=false; S.reviewCount=0; S.reviewClicked=false; S.tipsRead={}; S.plan=null; S.logs={}; S.why=["","","","",""]; S.archive=[]; S.onboarded=false; S.seenIntensity=false; S.startDate=null; S.started=false; S.carnetTipSeen=false; S.missedShown=[]; S.tipIdx=0; S.tipClickedOn=null; S.midSeen=false; S.midTipShown=false; S.endSeen=false; S.name=""; S.round=1;
     save(); ui.wipeConfirm=false; ui.onbStep=0; ui.draftN=null; closeLayer(); location.hash="#accueil"; render(); window.scrollTo(0,0); return;
   }
   if(a==="end-open"){ ui.chain=[]; closeLayer(); endSheet(); return; }
@@ -1408,6 +1512,20 @@ document.addEventListener("click",function(e){
     d.sort(function(x,y){return x-y;}); ui.icsDone=false; if(!S.onboarded) render(); else renderPlan(); return;
   }
   if(a==="plan-save"){ if(ui.planDraft.length===2){ S.plan=ui.planDraft.slice(); ui.slots=null; S.agendaDone=false; ui.icsDone=false; save(); closeLayer(); render(); toast("Créneaux enregistrés. Mets-les à jour dans ton agenda avant ta prochaine séance."); } return; }
+  if(a==="share-seance"){ shareSheet(v==="last"?16:parseInt(v,10),v==="last"); return; }
+  if(a==="share-go"){
+    if(!ui.share) return; var sd=ui.share, txt=shareText(sd.n,sd.last), mg=document.getElementById("shmsg");
+    shareFile(function(bl){
+      if(!bl){ return; }
+      var nm=sd.last?"programme-termine.jpg":"seance-"+sd.n+".jpg", f=null; try{ f=new File([bl],nm,{type:"image/jpeg"}); }catch(e){}
+      try{
+        if(f&&navigator.canShare&&navigator.canShare({files:[f]})){ var pr=navigator.share({files:[f],title:"Réveil musculaire à la maison",text:txt}); if(pr&&pr.catch) pr.catch(function(){}); return; }
+      }catch(e){}
+      try{ saveBlob(bl,nm); }catch(e){}
+      if(mg){ mg.className="msg"; mg.textContent="L’image est enregistrée sur ton téléphone. Tu peux maintenant la publier sur ton réseau."; }
+    });
+    return;
+  }
   if(a==="copy"){ copyText(v,b); return; }
   if(a==="pref"){ ui.draft.pref=v; render(); return; }
   if(a==="rpe"){ ui.draft.rpe=parseInt(v,10); render(); return; }
